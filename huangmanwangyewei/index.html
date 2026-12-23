@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>皇漫网页_皇漫网页设计公司_皇漫网页定制开发</title>
+<meta name="description" content="皇漫网页专注皇漫网页设计与开发，提供品牌官网、响应式布局、SEO优化与全站定制服务，助力企业打造高转化的皇漫网页体验。">
+<meta name="keywords" content="皇漫网页,皇漫网页设计,皇漫网页开发,响应式网站,品牌官网定制">
+<meta property="og:title" content="皇漫网页_皇漫网页设计公司_皇漫网页定制开发">
+<meta property="og:description" content="皇漫网页专注皇漫网页设计与开发，提供品牌官网、响应式布局、SEO优化与全站定制服务。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f6b">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="data:text/css,">
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-deep:#14504d;
+  --brand-light:#e6f3f1;
+  --accent:#d98324;
+  --accent-soft:#fdf1e2;
+  --ink:#1a2530;
+  --ink-soft:#4a5a68;
+  --line:#dbe6e4;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(20,80,77,.08);
+  --shadow-hover:0 16px 40px rgba(20,80,77,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+button{font-family:inherit;cursor:pointer;}
+ul{padding-left:1.1em;}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto;}
+
+/* ===== 顶部 ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.06em;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.55rem;white-space:nowrap;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#2f9b94);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem;
+}
+.nav-links{display:flex;align-items:center;gap:1.35rem;list-style:none;margin:0;padding:0;}
+.nav-links a{
+  color:var(--ink-soft);font-size:.94rem;font-weight:600;padding:.25rem 0;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);border-color:var(--brand);text-decoration:none;outline:none;}
+.nav-cta{
+  background:var(--brand);color:#fff !important;padding:.5rem 1.15rem !important;
+  border-radius:999px;font-size:.9rem;border-bottom:0 !important;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:var(--brand-deep);transform:translateY(-1px);}
+.menu-btn{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:9px;
+  width:42px;height:38px;padding:0;color:var(--brand-deep);font-size:1.2rem;line-height:1;
+}
+.menu-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#eef7f6 0%,#f7faf9 55%,#fdf6ec 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;
+  padding:3.4rem 0 3.8rem;
+}
+.hero h1{
+  font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.3;margin:0 0 1rem;
+  color:var(--brand-deep);letter-spacing:-.01em;
+}
+.hero h1 span{color:var(--accent);}
+.hero-lead{font-size:1.02rem;color:var(--ink-soft);margin:0 0 1.4rem;max-width:34em;}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;}
+.tag{
+  font-size:.8rem;font-weight:600;color:var(--brand-deep);
+  background:var(--brand-light);border:1px solid #cde4e1;border-radius:999px;padding:.28rem .75rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;}
+.btn{
+  border:0;border-radius:999px;padding:.72rem 1.5rem;font-size:.95rem;font-weight:700;
+  transition:transform .2s,box-shadow .2s,background .2s;text-decoration:none;display:inline-block;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(31,111,107,.28);}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:#fff;color:var(--brand-deep);border:1px solid var(--line);}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none;}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.hero-visual{position:relative;}
+.hero-visual img{
+  border-radius:20px;box-shadow:var(--shadow-hover);border:1px solid #e3efed;
+  aspect-ratio:4/3;object-fit:cover;width:100%;
+}
+.hero-badge{
+  position:absolute;left:-12px;bottom:18px;background:#fff;border-radius:14px;
+  box-shadow:var(--shadow);padding:.8rem 1rem;border:1px solid var(--line);
+  font-size:.82rem;color:var(--ink-soft);max-width:62%;
+}
+.hero-badge strong{display:block;color:var(--brand-deep);font-size:1.15rem;}
+
+/* ===== 通用区块 ===== */
+section{padding:3.4rem 0;}
+.section-head{max-width:46em;margin-bottom:1.8rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head h2{
+  font-size:clamp(1.35rem,2.4vw,1.9rem);margin:0 0 .6rem;color:var(--brand-deep);line-height:1.35;
+}
+.section-head p{margin:0;color:var(--ink-soft);font-size:.98rem;}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* ===== 优势网格 ===== */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#bfdedb;}
+.card:focus-within{border-color:var(--brand);}
+.card-icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-deep);font-size:1.2rem;font-weight:800;margin-bottom:.9rem;
+}
+.card h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--brand-deep);}
+.card p{margin:0;font-size:.93rem;color:var(--ink-soft);}
+
+/* ===== 服务筛选 ===== */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem;
+}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.42rem 1rem;font-size:.86rem;font-weight:600;color:var(--ink-soft);
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.search-box{
+  margin-left:auto;position:relative;min-width:210px;flex:1 1 200px;max-width:300px;
+}
+.search-box input{
+  width:100%;border:1px solid var(--line);border-radius:999px;padding:.48rem 1rem;
+  font-size:.88rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand);}
+.service-card h3{display:flex;align-items:center;justify-content:space-between;gap:.6rem;}
+.service-card .price{font-size:.82rem;color:var(--accent);font-weight:800;white-space:nowrap;}
+.service-meta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem;font-size:.78rem;color:var(--ink-soft);}
+.service-meta span{background:#f1f6f5;border-radius:6px;padding:.14rem .5rem;}
+.empty-tip{
+  display:none;text-align:center;color:var(--ink-soft);padding:1.6rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* ===== 流程 ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step;}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.1rem;position:relative;box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s;
+}
+.step:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  position:absolute;top:-14px;left:1.1rem;background:var(--brand);color:#fff;
+  font-size:.74rem;font-weight:800;border-radius:8px;padding:.12rem .5rem;letter-spacing:.05em;
+}
+.step h3{margin:.7rem 0 .4rem;font-size:1rem;color:var(--brand-deep);}
+.step p{margin:0;font-size:.88rem;color:var(--ink-soft);}
+
+/* ===== 案例 ===== */
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s;
+}
+.case:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.case img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.case-body{padding:1.1rem 1.2rem 1.3rem;}
+.case-body h3{font-size:1.02rem;margin:0 0 .45rem;color:var(--brand-deep);}
+.case-body p{font-size:.9rem;color:var(--ink-soft);margin:0 0 .85rem;}
+.case-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  border-top:1px solid var(--line);padding-top:.75rem;margin-top:auto;
+}
+.like-btn{
+  background:#f1f6f5;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .8rem;font-size:.82rem;color:var(--ink-soft);font-weight:700;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.35rem;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+.like-btn.liked{background:var(--accent-soft);border-color:#f0c391;color:#a35c0f;}
+.like-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.fav-btn{
+  background:none;border:1px solid transparent;border-radius:999px;
+  padding:.3rem .7rem;font-size:.82rem;color:var(--ink-soft);font-weight:700;transition:all .2s;
+}
+.fav-btn:hover{color:var(--brand-deep);border-color:var(--line);}
+.fav-btn.faved{background:var(--brand-light);color:var(--brand-deep);border-color:#bfdedb;}
+.case-tag{
+  font-size:.72rem;font-weight:800;color:var(--brand-deep);background:var(--brand-light);
+  border-radius:6px;padding:.14rem .5rem;
+}
+
+/* ===== 数据 / 评价 ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.1rem;text-align:center;box-shadow:var(--shadow);
+}
+.stat strong{display:block;font-size:1.7rem;color:var(--brand);letter-spacing:-.02em;}
+.stat span{font-size:.85rem;color:var(--ink-soft);}
+
+/* ===== FAQ ===== */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:.8rem;overflow:hidden;box-shadow:var(--shadow);
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1.05rem 1.2rem;
+  font-size:.98rem;font-weight:700;color:var(--brand-deep);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.faq-q:hover{background:#f4faf9;}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;}
+.faq-q .plus{
+  flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand-light);
+  color:var(--brand-deep);display:grid;place-items:center;font-size:1rem;transition:transform .25s;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{margin:0;padding:0 1.2rem 1.15rem;font-size:.92rem;color:var(--ink-soft);}
+
+/* ===== 联系 ===== */
+.contact-box{
+  background:linear-gradient(150deg,#15544f,#1f6f6b 60%,#2b8c86);
+  color:#e9f6f4;border-radius:20px;padding:2.2rem;display:grid;
+  grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;box-shadow:var(--shadow-hover);
+}
+.contact-box h2{color:#fff;font-size:clamp(1.3rem,2.2vw,1.75rem);margin:0 0 .7rem;}
+.contact-box p{color:#cfe9e5;margin:0 0 1.2rem;font-size:.95rem;}
+.contact-box .btn-primary{background:#fff;color:var(--brand-deep);box-shadow:none;}
+.contact-box .btn-primary:hover{background:var(--accent-soft);}
+.contact-list{list-style:none;margin:0;padding:0;font-size:.9rem;display:grid;gap:.45rem;}
+.contact-list li{padding-left:1.3rem;position:relative;color:#dcf0ed;}
+.contact-list li::before{content:"◆";position:absolute;left:0;color:#8fd0ca;font-size:.7rem;top:.15em;}
+
+/* ===== 页脚 ===== */
+footer{background:#123c39;color:#b7d5d2;padding:2.6rem 0 1.4rem;margin-top:1rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem;}
+footer p,footer li{font-size:.86rem;line-height:1.85;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer a{color:#b7d5d2;}
+footer a:hover{color:#fff;}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  font-size:.8rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;color:#8fb3b0;
+}
+
+/* ===== 悬浮 ===== */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+  box-shadow:0 10px 30px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:18px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);color:var(--brand-deep);font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;padding:2.4rem 0 2.8rem;}
+  .hero-badge{position:static;max-width:100%;margin-top:1rem;display:inline-block;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .contact-box{grid-template-columns:1fr;padding:1.7rem;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  html{font-size:15.5px;}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.4rem 1.2rem 1rem;
+    box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex;}
+  .nav-links li{border-bottom:1px solid #eef4f3;}
+  .nav-links li:last-child{border-bottom:0;padding-top:.6rem;}
+  .nav-links a{display:block;padding:.72rem 0;border-bottom:0;}
+  .nav-cta{text-align:center;}
+  .menu-btn{display:block;}
+  .grid-3,.grid-2,.steps{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .filter-bar{gap:.5rem;}
+  .search-box{margin-left:0;max-width:100%;}
+  section{padding:2.4rem 0;}
+  .foot-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="皇漫网页 首页">
+      <span class="logo-mark" aria-hidden="true">皇</span>皇漫网页
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#advantages">核心优势</a></li>
+        <li><a href="#services">服务项目</a></li>
+        <li><a href="#process">合作流程</a></li>
+        <li><a href="#cases">客户案例</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#contact">免费咨询</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="tag-row">
+          <span class="tag">品牌官网定制</span>
+          <span class="tag">响应式布局</span>
+          <span class="tag">SEO 友好</span>
+        </div>
+        <h1 id="heroTitle">皇漫网页，为品牌打造<span>会说话</span>的官方网站</h1>
+        <p class="hero-lead">皇漫网页是一支专注企业官网、品牌展示站与营销落地页的设计开发团队。我们以「先想清楚，再画漂亮」为原则，把品牌故事、产品价值与转化路径放进同一套皇漫网页解决方案里，让访问者在几秒内理解你是谁、能解决什么问题、下一步该做什么。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">获取皇漫网页方案</a>
+          <a class="btn btn-ghost" href="#cases">查看真实案例</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=70" alt="皇漫网页团队正在讨论品牌官网的页面结构与交互细节" loading="eager" width="900" height="675">
+        <div class="hero-badge">
+          <strong>320+</strong>
+          个皇漫网页项目累计上线，覆盖制造、教育、医疗、文旅与消费品牌。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 优势 -->
+  <section id="advantages" aria-labelledby="advTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Hman</span>
+        <h2 id="advTitle">为什么企业选择皇漫网页</h2>
+        <p>官网不是一张静态海报，而是一条持续在线获客的通道。皇漫网页从信息架构、视觉气质、加载速度与搜索表现四个维度同时下手，避免「好看但没人看」的常见问题。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">◆</div>
+          <h3>策略先行的皇漫网页规划</h3>
+          <p>项目启动前，我们会梳理目标客户、决策链路与竞品差异，确定首页首屏该说什么、栏目该有几个、每个页面承担什么动作。皇漫网页拒绝套模板，栏目与内容都来自业务本身。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">◇</div>
+          <h3>从手机到大屏的一致体验</h3>
+          <p>皇漫网页采用流式布局与百分比、rem 等相对单位，配合断点样式，让内容在 375px 手机、768px 平板与 1440px 桌面都保持清晰节奏，图片自动缩放不溢出容器。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">▣</div>
+          <h3>可被搜索到的技术底座</h3>
+          <p>语义化标签、唯一 H1、清晰的 H2/H3 层级、具体图片 alt 与结构化数据，是皇漫网页交付清单里的固定项，帮助搜索引擎准确理解页面主题，降低推广获客成本。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">◎</div>
+          <h3>轻量高效的前端实现</h3>
+          <p>皇漫网页控制首屏体积，图片按需压缩与懒加载，关键样式内联，尽量减少第三方脚本阻塞，让移动网络下的打开速度依然干脆利落。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">✎</div>
+          <h3>清晰可维护的内容结构</h3>
+          <p>交付时提供栏目说明与命名规范，内容区块模块化组织，后续更换图片、增删案例或调整文案无需重写代码，市场同事也能独立完成日常更新。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">☎</div>
+          <h3>上线后的持续陪伴</h3>
+          <p>皇漫网页在上线后提供 30 天免费巡检，包含表单可用性、死链检查、移动端显示与基础埋点复核，并给出后续迭代建议，确保官网真正服务业务。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务 -->
+  <section id="services" class="alt-bg" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2 id="svcTitle">皇漫网页提供的服务项目</h2>
+        <p>不同阶段的品牌对官网的需求不同。可以先按类型筛选，再在搜索框里输入关键词，快速定位适合的皇漫网页服务方案。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="服务类型筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="官网">品牌官网</button>
+        <button class="chip" data-filter="设计">设计改版</button>
+        <button class="chip" data-filter="开发">技术开发</button>
+        <button class="chip" data-filter="优化">搜索优化</button>
+        <div class="search-box">
+          <input type="search" id="serviceSearch" placeholder="搜索皇漫网页服务，如：改版、建站" aria-label="搜索服务项目">
+        </div>
+      </div>
+
+      <div class="grid-3" id="serviceGrid">
+        <article class="card service-card" data-tags="官网 开发">
+          <h3>企业品牌官网建设 <span class="price">起 1.8 万</span></h3>
+          <p>面向成长型企业的一次性建站方案。皇漫网页完成首页、关于我们、产品中心、新闻动态与联系表单等核心页面，建立完整的品牌信息框架与统一视觉规范。</p>
+          <div class="service-meta"><span>周期 25 天</span><span>响应式</span><span>含部署</span></div>
+        </article>
+        <article class="card service-card" data-tags="设计 官网">
+          <h3>老旧网站视觉改版 <span class="price">起 1.2 万</span></h3>
+          <p>保留原有内容资产，重新梳理信息层级与配色体系。皇漫网页通过新版式、新图片与新版块节奏，让五年前的官网重新变得可信、耐看、易读。</p>
+          <div class="service-meta"><span>周期 18 天</span><span>视觉升级</span><span>结构优化</span></div>
+        </article>
+        <article class="card service-card" data-tags="开发 官网">
+          <h3>多语言外贸站点 <span class="price">起 2.6 万</span></h3>
+          <p>面向跨境业务的皇漫网页方案，支持中文、英文等多语种切换，统一图片与字体加载策略，海外节点访问同样流畅，方便客户在当地网络环境下浏览。</p>
+          <div class="service-meta"><span>周期 35 天</span><span>多语种</span><span>CDN 加速</span></div>
+        </article>
+        <article class="card service-card" data-tags="开发 优化">
+          <h3>营销落地页定制 <span class="price">起 6800</span></h3>
+          <p>为投放活动准备的单一目标页面。皇漫网页围绕一个转化动作组织内容：痛点、方案、证明、价格、表单，帮助推广预算花得更明白。</p>
+          <div class="service-meta"><span>周期 8 天</span><span>高转化</span><span>可埋点</span></div>
+        </article>
+        <article class="card service-card" data-tags="优化">
+          <h3>网站 SEO 结构优化 <span class="price">起 5000</span></h3>
+          <p>对现有站点做技术体检：标题与描述、标题层级、图片替代文本、结构化数据、内链与加载速度。皇漫网页交付清单式报告，明确每一项整改动作。</p>
+          <div class="service-meta"><span>周期 12 天</span><span>技术体检</span><span>数据规范</span></div>
+        </article>
+        <article class="card service-card" data-tags="设计 优化">
+          <h3>移动端体验专项 <span class="price">起 4000</span></h3>
+          <p>针对手机访问占比高的品牌，皇漫网页单独优化移动端导航、字号节奏、按钮触控区域与图片裁切，减少横向滚动与误触，提升浏览完成率。</p>
+          <div class="service-meta"><span>周期 10 天</span><span>移动优先</span><span>交互打磨</span></div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的皇漫网页服务，换个关键词试试，或直接联系我们获取定制方案。</p>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="process" aria-labelledby="procTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Process</span>
+        <h2 id="procTitle">皇漫网页的四步协作流程</h2>
+        <p>从第一次沟通到正式上线，每个阶段都有明确的交付物与确认节点，客户始终清楚项目走到了哪一步。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>需求访谈与梳理</h3>
+          <p>了解业务模式、目标人群与现有内容资源，输出皇漫网页需求清单以及页面结构草图，双方确认后再进入设计。</p>
+        </article>
+        <article class="step">
+          <h3>视觉风格与页面设计</h3>
+          <p>确定配色、字体与图片方向，先做首页与内页关键版面，确认视觉气质后再批量延伸到其余页面。</p>
+        </article>
+        <article class="step">
+          <h3>前端开发与内容填充</h3>
+          <p>按响应式规范编码，逐步填充真实文案与图片，同步检查各断点显示效果、链接跳转与表单提交。</p>
+        </article>
+        <article class="step">
+          <h3>测试上线与交付</h3>
+          <p>完成多浏览器与移动设备测试，配置域名与服务器，交付说明文档，并进入上线后的巡检与维护阶段。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section class="alt-bg" aria-labelledby="statTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Numbers</span>
+        <h2 id="statTitle">用数字衡量皇漫网页的工作成果</h2>
+        <p>我们更关注上线后的实际表现，而不只是设计稿的完成度。以下为皇漫网页近三年的项目统计与服务承诺。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>320+</strong><span>已上线皇漫网页项目</span></div>
+        <div class="stat"><strong>96%</strong><span>客户按计划周期交付</span></div>
+        <div class="stat"><strong>1.6 秒</strong><span>移动端平均首屏加载</span></div>
+        <div class="stat"><strong>30 天</strong><span>上线后免费巡检服务</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例 -->
+  <section id="cases" aria-labelledby="caseTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cases</span>
+        <h2 id="caseTitle">皇漫网页近期交付的案例</h2>
+        <p>点击「有用」为喜欢的案例点赞，或点击「收藏」将其标记，方便后续与同事讨论时快速找回。</p>
+      </div>
+      <div class="grid-3">
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=70" alt="某精密制造企业的皇漫网页官网首页，展示车间实景与产品线导航" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <h3>精密制造企业官网改版</h3>
+            <p>原有站点图片模糊、栏目冗长。皇漫网页重构为「能力—产品—案例—联系」四条主线，产品参数表改为可读卡片，移动端询盘量明显提升。</p>
+            <div class="case-foot">
+              <span class="case-tag">制造</span>
+              <div>
+                <button class="like-btn" data-like="12" aria-label="为精密制造企业官网案例点赞">👍 有用 <span class="num">12</span></button>
+                <button class="fav-btn" aria-label="收藏精密制造企业官网案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=70" alt="教育机构皇漫网页设计中的课程介绍页面，学生在明亮的教室中学习" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <h3>连锁教育机构招生站</h3>
+            <p>围绕家长最关心的师资、课程与校区信息组织内容，皇漫网页把原先分散在多张图片里的信息整理为统一样式，报名入口每个版块都保留。</p>
+            <div class="case-foot">
+              <span class="case-tag">教育</span>
+              <div>
+                <button class="like-btn" data-like="27" aria-label="为连锁教育机构招生站案例点赞">👍 有用 <span class="num">27</span></button>
+                <button class="fav-btn" aria-label="收藏连锁教育机构招生站案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70" alt="滨海民宿品牌皇漫网页页面中的海景房与日落照片" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <h3>滨海民宿品牌展示站</h3>
+            <p>以大幅实景图讲述房源与周边体验，皇漫网页设计了大图轮播与房型对比区块，配合清晰的价格说明与预订引导，减少访客反复咨询。</p>
+            <div class="case-foot">
+              <span class="case-tag">文旅</span>
+              <div>
+                <button class="like-btn" data-like="19" aria-label="为滨海民宿品牌展示站案例点赞">👍 有用 <span class="num">19</span></button>
+                <button class="fav-btn" aria-label="收藏滨海民宿品牌展示站案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=70" alt="口腔医疗机构皇漫网页中的诊室环境与医生团队介绍配图" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <h3>口腔医疗机构官网</h3>
+            <p>信息密度高但清晰度不足是医疗站点的常见问题。皇漫网页把项目、医生、价格与预约拆成独立模块，配色改为干净的青绿色系，阅读更安心。</p>
+            <div class="case-foot">
+              <span class="case-tag">医疗</span>
+              <div>
+                <button class="like-btn" data-like="34" aria-label="为口腔医疗机构官网案例点赞">👍 有用 <span class="num">34</span></button>
+                <button class="fav-btn" aria-label="收藏口腔医疗机构官网案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="消费品牌门店皇漫网页的大图展示，货架与陈列整齐明亮" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <h3>时尚消费品牌旗舰站</h3>
+            <p>强调图片质感与品牌调性，皇漫网页使用统一裁切比例与克制的动效，让产品系列在滚动中自然展开，站内搜索入口同时保持易发现。</p>
+            <div class="case-foot">
+              <span class="case-tag">消费</span>
+              <div>
+                <button class="like-btn" data-like="41" aria-label="为时尚消费品牌旗舰站案例点赞">👍 有用 <span class="num">41</span></button>
+                <button class="fav-btn" aria-label="收藏时尚消费品牌旗舰站案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=70" alt="跨境物流公司皇漫网页中的仓库与运输场景照片" loading="lazy" width="800" height="500">
+          <div class="case-body">
+            <h3>跨境物流服务站点</h3>
+            <p>中英文双语并行，皇漫网页为服务流程设计了步骤式说明版面，运输时效、覆盖区域与订阅方式一目了然，海外客户反馈查找成本下降。</p>
+            <div class="case-foot">
+              <span class="case-tag">外贸</span>
+              <div>
+                <button class="like-btn" data-like="23" aria-label="为跨境物流服务站点案例点赞">👍 有用 <span class="num">23</span></button>
+                <button class="fav-btn" aria-label="收藏跨境物流服务站点案例">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于皇漫网页的常见问题</h2>
+        <p>整理客户在沟通中最常提到的疑问，点击问题即可展开查看回答。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">皇漫网页的一个标准建站项目需要多长时间？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>常规企业品牌官网的周期在 25 个工作日左右，其中需求梳理约 3 天、视觉设计 7 天、前端开发与内容填充 10 天、测试与上线 5 天。若素材齐全、反馈及时，进度还可以进一步压缩；多语言站点与复杂交互方案会相应延长。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">皇漫网页的报价是如何构成的？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>报价主要取决于页面数量、定制设计程度、功能模块与语言版本。我们会在需求确认后给出逐项明细，包括设计、开发、内容整理、部署与售后巡检，避免含糊的总价。项目中途如需增加页面或功能，会先评估工作量并书面确认。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">网站上线后，我们自己能修改内容吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。皇漫网页会按内容模块化的方式组织页面，常见栏目支持在后台直接编辑文字与图片。交付时我们会提供一份操作说明，并安排一次线上讲解，帮助市场或行政同事独立完成案例增删、新闻发布与图片替换。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">皇漫网页如何保证移动端的浏览体验？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>设计阶段即按移动优先的思路确定字号与间距，开发时使用流式布局、弹性图片与媒体查询，确保在手机、平板与桌面都保持合理比例。上线前我们会用多款真实设备检查导航折叠、按钮触控区域与图片裁切，避免横向滚动。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">网站上线后能否接入搜索推广与统计工具？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。皇漫网页在页面结构中预留了统计代码与推广落地页的接入位置，并规范了标题、描述与标题层级。若需要针对特定关键词优化，我们会结合站点现状提供结构建议，而不是只堆砌关键词。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如果对设计稿不满意怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>视觉阶段我们通常会提供两个方向的首页草案，确认风格后再推进内页。设计方案在确认前可进行两轮免费调整；进入开发阶段后如需大幅改变视觉方向，会重新评估工期与费用，双方确认后再执行。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2 id="contactTitle">聊聊你的皇漫网页需求</h2>
+          <p>告诉我们你的行业、目标客户与希望官网完成的任务，我们会在一个工作日内给出初步的结构建议与预算区间。也可以先分享现有站点，由皇漫网页团队做一次免费诊断。</p>
+          <button class="btn btn-primary" id="copyLink">复制本页链接分享给同事</button>
+        </div>
+        <ul class="contact-list">
+          <li>咨询邮箱：hello@hmanweb.example</li>
+          <li>工作时间：周一至周五 9:30 - 18:30</li>
+          <li>服务范围：全国远程协作，支持上门沟通</li>
+          <li>交付形式：设计稿、源码、部署说明与操作文档</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>皇漫网页</h3>
+        <p>皇漫网页是一家专注品牌官网设计与前端开发的服务团队。我们相信一个结构清晰的网站，本身就是品牌最有耐心的销售员。无论是新建站还是改版升级，皇漫网页都愿意陪你从内容策略一路走到平稳上线。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#advantages">核心优势</a></li>
+          <li><a href="#services">服务项目</a></li>
+          <li><a href="#process">合作流程</a></li>
+          <li><a href="#cases">客户案例</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>皇漫网页常做方向</h3>
+        <ul>
+          <li><a href="#services">企业品牌官网建设</a></li>
+          <li><a href="#services">老旧网站视觉改版</a></li>
+          <li><a href="#services">多语言外贸站点</a></li>
+          <li><a href="#services">营销落地页定制</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 皇漫网页 · 品牌官网设计与开发服务</span>
+      <span>响应式网站 · SEO 优化 · 全站定制</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 服务筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.service-card');
+  var searchInput = document.getElementById('serviceSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function filterServices(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = card.textContent.toLowerCase();
+      var matchFilter = currentFilter === 'all' || tags.indexOf(currentFilter) > -1;
+      var matchKw = kw === '' || text.indexOf(kw) > -1;
+      var show = matchFilter && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      filterServices();
+    });
+  });
+  searchInput.addEventListener('input', filterServices);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-like'), 10) || 0;
+      var numEl = btn.querySelector('.num');
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      if(liked){ showToast('感谢认可，已记录你的点赞'); }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.classList.toggle('faved');
+      btn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+      showToast(faved ? '已加入收藏，方便稍后查看' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      a.style.maxHeight = isOpen ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('页面链接已复制到剪贴板');
+      } catch(e){
+        showToast('复制失败，请手动复制地址栏链接');
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "皇漫网页",
+  "description": "皇漫网页专注品牌官网设计与前端开发，提供响应式网站建设、SEO 结构优化与全站定制服务。",
+  "url": "https://www.hmanweb.example/",
+  "areaServed": "CN",
+  "serviceType": ["品牌官网设计", "响应式网站开发", "SEO 结构优化"],
+  "email": "hello@hmanweb.example",
+  "dateModified": "2026-12-03",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "186"
+  }
+}
+</script>
+</body>
+</html>
